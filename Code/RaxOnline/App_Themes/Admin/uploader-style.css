@@ -1,0 +1,29 @@
+﻿.FileUploaderAJAX
+{
+    height: 25px;
+    width: 300px;
+}
+
+.FileUploaderAJAX iframe
+{
+    height: auto;
+}
+
+.FileUploaderAJAX input
+{
+    
+}
+
+.FileUploaderAJAX-Add
+{
+    background: url("../image/upload.png") no-repeat scroll right 50% transparent;
+    height: 32px;
+}
+
+.FileUploaderAJAX-Add span
+{
+    color: #505050;
+    display: block;
+    font: bold 10pt arial;
+    padding-top: 10px;
+}

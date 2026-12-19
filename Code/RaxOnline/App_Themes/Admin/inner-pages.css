@@ -1,0 +1,23 @@
+﻿/* *******************
+/* Photo Gallery
+/* -----------------*/
+.select-album-container
+{
+    background: none repeat scroll 0 0 #CEDDE2;
+    border-radius: 5px 5px 5px 5px;
+    padding: 5px 10px;
+    margin-top:26px;
+}
+a.add-more
+{
+        border-bottom: 1px dotted #356A7A;
+    color: #356A7A;
+    font: bold 9pt arial;
+    margin: 0 10px;
+    padding: 0 1px 1px;
+    text-decoration: none;
+}
+a.add-more:hover
+{
+    border:none;
+}

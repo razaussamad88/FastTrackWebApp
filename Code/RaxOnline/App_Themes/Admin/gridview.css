@@ -1,0 +1,42 @@
+﻿.generic-gridview
+{
+    border: 1px solid #12385B;
+    border-collapse: collapse;
+    font: 9pt arial;
+    margin-top: 20px;
+    margin-bottom: 6px;
+}
+.generic-gridview > tbody > tr > th
+{
+    background: none repeat scroll 0 0 #2A77BF;
+    border: 1px solid #12385B;
+    color: #FFFFFF;
+    font: bold 9pt helvetica;
+    height: 25px;
+}
+.generic-gridview > tbody > tr > td > input
+{
+    font: 8pt arial;
+    margin: 0 4px;
+}
+.generic-gridview > tbody > tr > td > input[type="text"]
+{
+    border: 1px solid #CCCCCC;
+    border-radius: 4px 4px 4px 4px;
+    color: #2F2F2F;
+    height: 18px;
+    padding: 0 4px;
+}
+.generic-gridview > tbody > tr > td > input[type="submit"]
+{
+    width: 45px;
+    margin: 4px 10px;
+    border: none;
+    background: #2A77BF;
+    color: #fff;
+    cursor: auto;
+}
+.generic-gridview > tbody > tr > td > input[type="submit"]:hover
+{
+    cursor: pointer;
+}

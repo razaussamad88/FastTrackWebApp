@@ -1,0 +1,119 @@
+﻿.generic-listview
+{
+    border: 1px solid #12385B;
+    border-collapse: collapse;
+    font: 9pt arial;
+    margin-top: 20px;
+    margin-bottom: 6px;
+}
+.generic-listview > tbody > tr > th
+{
+    background: none repeat scroll 0 0 #2A77BF;
+    border: 1px solid #12385B;
+    color: #FFFFFF;
+    font: bold 9pt helvetica;
+    height: 25px;
+}
+.generic-listview > tbody > tr > td
+{
+    border: 1px dotted #5F9DD3;
+    color: #2f2f2f !important;
+    padding: 0 4px;
+}
+.generic-listview > tbody > tr > td[align="center"]
+{
+    padding: 0;
+}
+.generic-listview > tbody > tr > td img
+{
+    border: 1px dotted #555555;
+    color: #7F7F7F;
+    display: block;
+    min-height: 55px;
+    text-align: center;
+    min-width: 55px;
+    margin:0 8px;
+}
+.generic-listview > tbody > tr > td > input
+{
+    font: 8pt arial;
+    margin: 0 4px;
+}
+.generic-listview > tbody > tr > td > input[type="text"]
+{
+    border: 1px solid #CCCCCC;
+    border-radius: 4px 4px 4px 4px;
+    color: #2F2F2F;
+    height: 18px;
+    padding: 0 4px;
+}
+.generic-listview > tbody > tr > td > input[type="submit"]
+{
+    width: 45px;
+    margin: 4px 10px;
+    border: none;
+    background: #2A77BF;
+    color: #fff;
+    cursor: auto;
+}
+.generic-listview > tbody > tr > td > input[type="submit"]:hover
+{
+    cursor: pointer;
+}
+.generic-listview > tbody > tr > td > textarea
+{
+    color: #2F2F2F !important;
+    font: 9pt arial;
+    padding: 4px 2px 0;
+    width: 98%;
+    resize: none;
+}
+.generic-listview > tbody > tr > td[content="<img"]
+{
+    background: red !important;
+}
+.generic-listview > tbody > tr > td div.textarea-item
+{
+    height: 65px;
+    overflow-y: scroll;
+    text-align: left;
+    padding: 2px 0 2px 6px;
+}
+table > tbody > tr.listviewTable-pager > td
+{
+    background-color: transparent;
+    color: #000000;
+    font-family: Verdana,Arial,Helvetica,sans-serif;
+    text-align: right;
+}
+table > tbody > tr.listviewTable-pager > td span
+{
+    color: #333333;
+    font: 8pt arial;
+}
+table > tbody > tr.listviewTable-pager > td a
+{
+    color: #AEAEAE;
+    text-decoration:underline;
+}
+table > tbody > tr.listviewTable-pager > td a:hover
+{
+    color: #333333;
+    text-decoration:none;
+}
+table > tbody > tr.listviewTable-pager > td input
+{
+    color: #333333;
+    font: 8pt arial;
+    height: 20px;
+    width: 35px;
+    cursor:default;
+}
+table > tbody > tr.listviewTable-pager > td input:hover
+{
+    cursor:pointer;
+}
+.generic-listview html body
+{
+    font: 9pt arial !important;
+}

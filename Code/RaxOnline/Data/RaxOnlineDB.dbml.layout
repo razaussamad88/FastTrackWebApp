@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.75, 8.625" name="RaxOnlineDB">
+  <DataContextMoniker Name="/RaxOnlineDBDataContext" />
+  <nestedChildShapes>
+    <classShape Id="690edbb7-d46b-47a6-8118-423f0ca98d56" absoluteBounds="6.75, 3.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/contactus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9f3ea12f-62f4-48a3-b464-6f22adc2cd31" absoluteBounds="6.765, 4.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="873f2c9f-37b8-4130-8d8d-619deca548d9" absoluteBounds="3.5, 0.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/videogallery" />
+      <nestedChildShapes>
+        <elementListCompartment Id="36731f38-4ef8-4e25-9158-c5d0386d2178" absoluteBounds="3.515, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="570ac5a5-6a89-4f4f-ab58-7bb8cdb00be1" absoluteBounds="0.75, 4, 2, 3.6939111328124987">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/generalspec" />
+      <nestedChildShapes>
+        <elementListCompartment Id="decdf1e4-60f5-4c82-9b48-8e8e800af732" absoluteBounds="0.765, 4.46, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3f46ad67-2a68-41aa-ae4c-d979d858c62f" absoluteBounds="6.75, 6.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/newsfeed" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fdc5c087-e8b0-4fdc-bd61-5e30915b62de" absoluteBounds="6.765, 7.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a40d19ca-3022-4f82-ba7a-2cce86e807bd" absoluteBounds="6.75, 0.875, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/photoalbum" />
+      <nestedChildShapes>
+        <elementListCompartment Id="840965b9-0be9-41cd-82b3-5c704c137b3b" absoluteBounds="6.765, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1a0861e0-2f5c-4759-bc7c-840dab2b065e" absoluteBounds="9.5, 0.875, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/photogallery" />
+      <nestedChildShapes>
+        <elementListCompartment Id="44f9cd00-395e-4a67-9d79-eacfcb99699f" absoluteBounds="9.515, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8222a196-8a59-401d-a31e-1f4bd6a90c74" absoluteBounds="3.5, 5, 2, 1.7708968098958327">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/product" />
+      <nestedChildShapes>
+        <elementListCompartment Id="63700415-a309-4ae2-865d-6ab35cf98706" absoluteBounds="3.515, 5.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ae91b07c-d524-464c-bc49-2ecedb024346" absoluteBounds="0.75, 0.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/RaxOnlineDBDataContext/videoalbum" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d091c391-7ed1-47c4-a140-34e32fdcca73" absoluteBounds="0.765, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.75 : 1.76044840494792); (9.5 : 1.76044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/RaxOnlineDBDataContext/photoalbum/photoalbum_photogallery" />
+      <nodes>
+        <classShapeMoniker Id="a40d19ca-3022-4f82-ba7a-2cce86e807bd" />
+        <classShapeMoniker Id="1a0861e0-2f5c-4759-bc7c-840dab2b065e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 5.88544840494792); (3.5 : 5.88544840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/RaxOnlineDBDataContext/generalspec/generalspec_product" />
+      <nodes>
+        <classShapeMoniker Id="570ac5a5-6a89-4f4f-ab58-7bb8cdb00be1" />
+        <classShapeMoniker Id="8222a196-8a59-401d-a31e-1f4bd6a90c74" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.76044840494792); (3.5 : 1.76044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/RaxOnlineDBDataContext/videoalbum/videoalbum_videogallery" />
+      <nodes>
+        <classShapeMoniker Id="ae91b07c-d524-464c-bc49-2ecedb024346" />
+        <classShapeMoniker Id="873f2c9f-37b8-4130-8d8d-619deca548d9" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

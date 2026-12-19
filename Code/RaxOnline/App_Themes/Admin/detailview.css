@@ -1,0 +1,42 @@
+﻿.generic-detailview
+{
+    border-collapse: collapse;
+    color: #333333;
+    font-family: Calibri;
+    font-size: small;
+    height: 50px;
+    width: 400px;
+    border: 1px solid #ADADAD;
+}
+
+.generic-detailview td:first-child
+{
+    padding-right: 6px;
+    text-align: right;
+    width: 120px !important;
+}
+
+.generic-detailview td:last-child
+{
+    text-align: left;
+}
+
+/*chrome css hack*/
+@media screen and (-webkit-min-device-pixel-ratio:0)
+{
+    .generic-detailview input[type="text"]
+    {
+        padding: 0 2px 2px 3px !important;
+        height: 12px !important; /* This works only in Safari and Google Chrome */
+    }
+}
+.generic-detailview input[type="text"]
+{
+    border: medium none;
+    border-radius: 0 4px 4px 0;
+    color: #5E5E5E;
+    font-family: Calibri;
+    font-size: small;
+    height: 10px;
+    padding: 1px 2px 1px 3px;
+}
