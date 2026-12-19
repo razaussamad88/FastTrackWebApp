@@ -184,7 +184,7 @@
                         </asp:ListView>
                         <asp:LinqDataSource ID="ldsPhotoGallery" runat="server" ContextTypeName="RaxOnline.Data.RaxOnlineDBDataContext"
                             EnableDelete="True" EnableInsert="True" EnableUpdate="True" EntityTypeName=""
-                            TableName="photogalleries" Where="paid == @paid">
+                            TableName="photogalleries" Where="paid == @paid" OrderBy="pid">
                             <WhereParameters>
                                 <asp:ControlParameter ControlID="ddlAlbumName" Name="paid" PropertyName="SelectedValue"
                                     Type="Int32" />
