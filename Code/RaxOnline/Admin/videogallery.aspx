@@ -63,8 +63,8 @@
                 </div>
                 <asp:UpdatePanel ID="UP_VideoGallery" runat="server" UpdateMode="Conditional" OnLoad="UP_VideoGallery_Load">
                     <ContentTemplate>
-                        <asp:ListView ID="ListView1" runat="server" DataSourceID="ldsVideoGallery" DataKeyNames="vid,vaid,description,video,caption,videoalbum"
-                            InsertItemPosition="FirstItem" OnItemCommand="ListView1_ItemCommand" Visible="False">
+                        <asp:ListView ID="ListView1" runat="server" DataSourceID="ldsVideoGallery" DataKeyNames="vid"
+                            InsertItemPosition="FirstItem" OnItemCommand="ListView1_ItemCommand">
                             <LayoutTemplate>
                                 <table width="100%">
                                     <tr>
@@ -188,17 +188,17 @@
                                             CssClass="MyEditor" Style="background-color: #D0DDE8; width: 100%"></asp:TextBox>
                                     </td>
                                     <td align="center">
-                                        <asp:Label ID="coverLabel" runat="server" Text='<%# Bind("video") %>' CssClass="hidden" />
+                                        <asp:Label ID="uploadvideo" runat="server" Text='<%# Bind("video") %>' CssClass="hidden" />
                                         <cc1:FileUploaderAJAX ID="fileUploadControl" runat="server" CssClass="FileUploaderAJAX" />
                                         <label id="abc123" runat="server" style="display: none">
-                                            Fiel is being uploading chuddu :P . .. .</label>
+                                            File is being uploading . . . .</label>
                                     </td>
                                 </tr>
                             </InsertItemTemplate>
                         </asp:ListView>
                         <asp:LinqDataSource ID="ldsVideoGallery" runat="server" ContextTypeName="RaxOnline.Data.RaxOnlineDBDataContext"
                             EnableDelete="True" EnableInsert="True" EnableUpdate="True" EntityTypeName=""
-                            TableName="videogalleries" Where="vaid == @vaid">
+                            TableName="videogalleries" Where="vaid == @vaid" OrderBy="vid">
                             <WhereParameters>
                                 <asp:ControlParameter ControlID="ddlAlbumName" Name="vaid" PropertyName="SelectedValue"
                                     Type="Int32" />

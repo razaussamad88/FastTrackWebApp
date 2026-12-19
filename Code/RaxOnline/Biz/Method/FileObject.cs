@@ -5,6 +5,7 @@ using System.Web.UI.WebControls;
 using System.Collections.Generic;
 using System.IO;
 using SysImg = System.Drawing;
+using System.Drawing.Imaging;
 using RaxOnline.Admin;
 
 namespace RaxOnline.Biz.Method
@@ -164,6 +165,14 @@ namespace RaxOnline.Biz.Method
             return CreateOnThisPath;
         }
 
+        private static void EnsureUploadDirectories(String FileDestination)
+        {
+            String destinationPath = HttpContext.Current.Server.MapPath(FileDestination);
+
+            Directory.CreateDirectory(destinationPath);
+            Directory.CreateDirectory(Path.Combine(destinationPath, "thumb"));
+        }
+
         // This Method is just for CodeBehind EventHandler
         public static String Upload_PhotoWithThumb(object Item, String ControlName, FileTypeList FileType, EntryMode Mode, FileNature FileNatureType, String FileDestination, String OldValue)
         {
@@ -186,15 +195,17 @@ namespace RaxOnline.Biz.Method
             if (fUpload.HasFile && Get_ContentType1(FileType, fUpload.PostedFile.ContentType))
             {
                 String path = "";
+                EnsureUploadDirectories(FileDestination);
 
                 String ext = fUpload.FileName.Substring((fUpload.FileName.LastIndexOf('.') + 1));
 
                 switch (FileNatureType)
                 {
                     case FileNature.cover:
-                        if (ext.ToLower() == "png")
+                        if (ext.ToLower() == "jpg" || ext.ToLower() == "jpeg" ||
+                            ext.ToLower() == "png" || ext.ToLower() == "gif")
                         {
-                            filename = "cover." + ext;
+                            filename = "cover.jpg";
                             path = FileDestination + "/" + filename;
                         }
 
@@ -227,7 +238,17 @@ namespace RaxOnline.Biz.Method
                 String absolute_path = HttpContext.Current.Server.MapPath(path);
 
                 // Upload Origional File
-                fUpload.SaveAs(absolute_path);
+                if (FileNatureType == FileNature.cover)
+                {
+                    using (SysImg.Image cover = SysImg.Image.FromStream(fUpload.PostedFile.InputStream))
+                    {
+                        cover.Save(absolute_path, ImageFormat.Jpeg);
+                    }
+                }
+                else
+                {
+                    fUpload.SaveAs(absolute_path);
+                }
 
                 // generate thumbnail
                 path = HttpContext.Current.Server.MapPath(path);
@@ -250,6 +271,7 @@ namespace RaxOnline.Biz.Method
                 String filename = DateTime.Now.Ticks.ToString();
                 PhotoName = filename += "." + ext;
                 String path = FileDestination + "/" + filename;
+                EnsureUploadDirectories(FileDestination);
 
                 String absolute_path = HttpContext.Current.Server.MapPath(path);
 
@@ -292,6 +314,7 @@ namespace RaxOnline.Biz.Method
             {
                 String filename = "";
                 String path = "";
+                EnsureUploadDirectories(FileDestination);
 
                 String ext = fUpload.FileName.Substring((fUpload.FileName.LastIndexOf('.') + 1));
 

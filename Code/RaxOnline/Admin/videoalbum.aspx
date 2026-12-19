@@ -85,7 +85,7 @@
                                     <%# Eval("description") %></div>
                             </td>
                             <td align="center">
-                                <img runat="server" src='<%# "~/Content/video/" + Eval("directory") + "/thumb/cover.png" %>'
+                                <img runat="server" src='<%# "~/Content/video/" + Eval("directory") + "/thumb/cover.jpg" %>'
                                     alt="Cover" />
                             </td>
                             <td>
