@@ -32,7 +32,7 @@
                 <%= DateTime.Now.ToString("T") %>
                 <div runat="server" id="err_message_box" class="error-box" visible="false">
                 </div>
-                <form runat="server">
+                <form runat="server" id="form1">
                 <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true">
                 </asp:ScriptManager>
                 <div class="select-album-container">
@@ -63,8 +63,9 @@
                 </div>
                 <asp:UpdatePanel ID="UP_VideoGallery" runat="server" UpdateMode="Conditional" OnLoad="UP_VideoGallery_Load">
                     <ContentTemplate>
-                        <asp:ListView ID="ListView1" runat="server" DataSourceID="ldsVideoGallery" DataKeyNames="vid"
-                            InsertItemPosition="FirstItem" OnItemCommand="ListView1_ItemCommand">
+                        <asp:ListView ID="ListView1" runat="server" DataSourceID="ldsVideoGallery" DataKeyNames="vid,vaid,description,video,caption,videoalbum"
+                            InsertItemPosition="FirstItem" OnItemCommand="ListView1_ItemCommand" 
+                            oniteminserting="lv_ItemInserting">
                             <LayoutTemplate>
                                 <table width="100%">
                                     <tr>

@@ -16,6 +16,7 @@ namespace RaxOnline.Admin
     public partial class videogallery : System.Web.UI.Page
     {
         private static String CreatedAlbumName = String.Empty;
+        private String UploadedItem = String.Empty;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -29,6 +30,33 @@ namespace RaxOnline.Admin
             operationStatus.CurrentStatus(operationStatus.ErrMessage, err_message_box);
 
             Page.AsyncTimeout = new TimeSpan(0, 20, 0);
+
+
+
+
+
+
+
+
+
+
+
+            ListView1.DataBind();
+
+            if (ListView1.InsertItem != null)
+            {
+                setUploader(ListView1);
+                FileUploaderAJAX fUpload = (FileUploaderAJAX)ListView1.InsertItem.FindControl("fileUploadControl");
+
+                if (fUpload.IsPosting)
+                {
+                    UploadedItem = Guid.NewGuid().ToString();
+                    managePost(UploadedItem, fUpload);
+                }
+            }
+
+
+
         }
 
         protected void Page_PreRender(object sender, EventArgs e)
@@ -189,41 +217,63 @@ namespace RaxOnline.Admin
         {
             if (IsNewPage())
             {
-                ListView LVItem = (ListView)sender;
-                //AjaxControlToolkit.AsyncFileUpload fUpload = (AjaxControlToolkit.AsyncFileUpload)LVItem.InsertItem.FindControl("fileUploadControl");
-                FileUploaderAJAX fUpload = (FileUploaderAJAX)LVItem.InsertItem.FindControl("fileUploadControl");
-
-                RaxOnline.Data.FileUploadAJAXExt.setUploader(fUpload);
-
-                if (fUpload.IsPosting)
-                {
-                    RaxOnline.Data.FileUploadAJAXExt.managePost(fUpload, Guid.NewGuid().ToString());
-                }
-                /*
-                ListView obj = sender as ListView;
-                
-                int AlbumID = Int32.Parse(ddlAlbumName.SelectedValue);
-
-                String AlbumPath = videoalbumBO.getVideoAlbumDirectoryByAlbumID(AlbumID);
-                AlbumPath = Constants.VideoDirectory + AlbumPath;
-                
-                String IsEntry = FileObject.Upload_File(sender, "fileUploadControl", FileObject.FileTypeList.video, AlbumPath);
-
-                if (String.IsNullOrEmpty(IsEntry))
-                {
-                    Record.IsOperationDone = false;
-                }
-
-                else
-                {
-                    Record.IsOperationDone = true;
-                }*/
+                e.Values["video"] = UploadedItem;
+                Record.IsOperationDone = false;
             }
 
             else
             {
                 Record.IsOperationDone = false;
             }
+        }
+
+
+
+
+
+        private void setUploader(ListView LV)
+        {
+            if (LV.InsertItem != null)
+            {
+                FileUploaderAJAX fUpload = (FileUploaderAJAX)LV.InsertItem.FindControl("fileUploadControl");
+
+                String inline_style = "float: right; margin-top: 3px; margin-right:5px";
+                fUpload.text_Delete = fUpload.text_X = "<img src='image/delete.png' style='" + inline_style + "' />";
+
+                fUpload.text_Add = "<div class='FileUploaderAJAX-Add'><span>Upload File</span></div>";
+
+                inline_style = "";
+                fUpload.text_Uploading = "<center><img src='image/uploading.gif' style='" + inline_style + "' /></center>";
+            }
+        }
+
+        private void managePost(String FileRenameTo, FileUploaderAJAX fUpload)
+        {
+            HttpPostedFileAJAX pf = fUpload.PostedFile;
+            const String SAVED = "~/Content/video";
+
+            // max file size in Bytes
+            const int MB = 1024 * 1024;
+            const int MAX_FILE_SIZE = 300 * MB;
+
+            Global.IsUploaded = false;
+
+            if (pf.ContentLength <= MAX_FILE_SIZE)
+            {
+                String ext = Path.GetExtension(pf.FileName);
+                pf.FileName = FileRenameTo + ext;
+
+                fUpload.SaveAs(SAVED, pf.FileName);
+                pf.responseMessage_Uploaded_Saved = "<span style='color:dark-green; font:9pt arial'>Upload Complete</span>";
+
+                if (pf.Saved)
+                {
+                    Global.IsUploaded = true;
+                }
+            }
+
+            else
+                pf.responseMessage_Uploaded_NotSaved = "<span style='color:red; font:9pt arial'>Error: Image must be JPEG and Size upto 5KB</span>";
         }
     }
 }
